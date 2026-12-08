@@ -1,0 +1,36 @@
+{
+  "service_name": "gas-grid-pressure",
+  "canonical_pressure_unit": "kPa",
+  "canonical_flow_unit": "m3/h",
+  "default_policy": {
+    "season_tag": "winter_peak",
+    "nominal_pressure_kpa": 3.2,
+    "pressure_span_kpa": 0.45,
+    "leak_logit_scale": 1.15,
+    "leak_logit_shift": -1.65,
+    "ood_distance_limit": 6.5,
+    "drift_warn_limit": 0.35,
+    "drift_critical_limit": 0.65,
+    "dispatch_threshold": 0.58,
+    "urgent_threshold": 0.82,
+    "miss_leak_cost": 420.0,
+    "false_dispatch_cost": 35.0
+  },
+  "intake": {
+    "max_physical_pressure_kpa": 1600.0,
+    "min_physical_pressure_kpa": -5.0,
+    "stuck_flatline_run": 5,
+    "sentinel_values": [-999.0, -999.9, -9999.0, 9999.0, 9999.9, 65535.0, 99999.0]
+  },
+  "bias": {
+    "min_propensity": 0.08,
+    "max_weight_ratio": 12.0,
+    "prior_pseudo_count": 8.0
+  },
+  "drift": {
+    "reference_window_size": 48,
+    "active_window_size": 24,
+    "min_samples_per_window": 6,
+    "histogram_bins": 6
+  }
+}
